@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الشخصية</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="header-left">
+                <h1>لوحة التحكم الشخصية</h1>
+                <p id="employee-name">جاري التحميل...</p>
+            </div>
+            <div class="header-right">
+                <button class="btn-secondary" onclick="window.location.href='/chat'">
+                    المساعد الذكي
+                </button>
+                <button class="btn-text" onclick="handleLogout()">
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Urgent Actions Alert -->
+        <div id="urgent-alerts" class="urgent-alerts hidden">
+            <!-- Dynamically populated -->
+        </div>
+
+        <!-- Performance Summary Section -->
+        <section class="section">
+            <h2 class="section-title">ملخص الأداء</h2>
+            <div class="metrics-grid">
+                <div class="metric-card primary">
+                    <div class="metric-header">
+                        <span class="metric-label">التقييم الحالي</span>
+                        <span class="metric-trend" id="performance-trend">--</span>
+                    </div>
+                    <div class="metric-value" id="performance-rating">--</div>
+                    <div class="metric-footer">
+                        <span id="next-review">--</span>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <span class="metric-label">إنجاز الأهداف</span>
+                    <div class="metric-value" id="goals-progress">--%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="goals-bar"></div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <span class="metric-label">إتمام المهام</span>
+                    <div class="metric-value" id="tasks-completion">--%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="tasks-bar"></div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <span class="metric-label">الامتثال التدريبي</span>
+                    <div class="metric-value" id="training-compliance">--%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="training-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Actionable Insights Section -->
+        <section class="section">
+            <h2 class="section-title">توصيات لتحسين أدائك</h2>
+            <div id="insights-container" class="insights-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Performance Goals Section (Priority 1) -->
+        <section class="section">
+            <h2 class="section-title">الأهداف الوظيفية</h2>
+            <div class="quarter-info" id="quarter-info">--</div>
+            <div id="goals-container" class="goals-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Tasks/Projects Section (Priority 2) -->
+        <section class="section">
+            <h2 class="section-title">المهام والمشاريع</h2>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-label">إجمالي المهام</span>
+                    <span class="stat-value" id="total-tasks">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">مكتملة</span>
+                    <span class="stat-value success" id="completed-tasks">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">قيد التنفيذ</span>
+                    <span class="stat-value warning" id="inprogress-tasks">--</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">متأخرة</span>
+                    <span class="stat-value danger" id="overdue-tasks">--</span>
+                </div>
+            </div>
+            <div id="tasks-container" class="tasks-list">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Leave Balance Section (Priority 3) -->
+        <section class="section">
+            <h2 class="section-title">رصيد الإجازات</h2>
+            <div class="leave-grid">
+                <div class="leave-card">
+                    <h3>الإجازات السنوية</h3>
+                    <div class="leave-stats">
+                        <div class="leave-item">
+                            <span class="leave-label">المستحق</span>
+                            <span class="leave-value" id="annual-entitled">--</span>
+                        </div>
+                        <div class="leave-item">
+                            <span class="leave-label">المستهلك</span>
+                            <span class="leave-value" id="annual-taken">--</span>
+                        </div>
+                        <div class="leave-item primary">
+                            <span class="leave-label">المتبقي</span>
+                            <span class="leave-value" id="annual-available">--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="leave-card">
+                    <h3>الإجازات المرضية</h3>
+                    <div class="leave-stats">
+                        <div class="leave-item">
+                            <span class="leave-label">المستحق</span>
+                            <span class="leave-value" id="sick-entitled">--</span>
+                        </div>
+                        <div class="leave-item">
+                            <span class="leave-label">المستهلك</span>
+                            <span class="leave-value" id="sick-used">--</span>
+                        </div>
+                        <div class="leave-item primary">
+                            <span class="leave-label">المتبقي</span>
+                            <span class="leave-value" id="sick-remaining">--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="upcoming-leave" class="upcoming-leave">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Training Section (Priority 4) -->
+        <section class="section">
+            <h2 class="section-title">التدريب والتطوير</h2>
+            <div class="training-summary">
+                <div class="training-stat">
+                    <span class="training-label">الدورات الإلزامية</span>
+                    <span class="training-value" id="mandatory-training">-- / --</span>
+                </div>
+                <div class="training-stat">
+                    <span class="training-label">الشهادات المهنية</span>
+                    <span class="training-value" id="certifications-count">--</span>
+                </div>
+            </div>
+            <div id="active-courses" class="courses-list">
+                <!-- Dynamically populated -->
+            </div>
+            <div id="certifications-list" class="certifications-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Attendance Section (Priority 5) -->
+        <section class="section">
+            <h2 class="section-title">الحضور والالتزام</h2>
+            <div class="attendance-grid">
+                <div class="attendance-card">
+                    <span class="attendance-label">نقاط الالتزام</span>
+                    <div class="attendance-score" id="punctuality-score">--%</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="punctuality-bar"></div>
+                    </div>
+                </div>
+                <div class="attendance-card">
+                    <span class="attendance-label">أيام التأخير</span>
+                    <div class="attendance-value danger" id="late-days">--</div>
+                    <span class="attendance-sublabel">هذا الشهر</span>
+                </div>
+                <div class="attendance-card">
+                    <span class="attendance-label">أيام الغياب</span>
+                    <div class="attendance-value" id="absent-days">--</div>
+                    <span class="attendance-sublabel">هذا الشهر</span>
+                </div>
+            </div>
+            <div id="attendance-incidents" class="incidents-list">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Gamification Section -->
+        <section class="section">
+            <h2 class="section-title">إنجازاتك وتقدمك</h2>
+            <div class="gamification-container">
+                <div class="level-card">
+                    <div class="level-info">
+                        <span class="level-label">المستوى الحالي</span>
+                        <span class="level-value" id="current-level">--</span>
+                    </div>
+                    <div class="points-info">
+                        <span class="points-label">إجمالي النقاط</span>
+                        <span class="points-value" id="total-points">--</span>
+                    </div>
+                </div>
+                
+                <div class="streaks-grid">
+                    <div class="streak-card">
+                        <span class="streak-label">أيام الالتزام المتتالية</span>
+                        <span class="streak-value" id="ontime-streak">--</span>
+                    </div>
+                    <div class="streak-card">
+                        <span class="streak-label">أيام إنجاز المهام</span>
+                        <span class="streak-value" id="tasks-streak">--</span>
+                    </div>
+                    <div class="streak-card">
+                        <span class="streak-label">ساعات التدريب</span>
+                        <span class="streak-value" id="training-streak">--</span>
+                    </div>
+                </div>
+                
+                <div class="milestones-container">
+                    <h3>المعالم التالية</h3>
+                    <div id="next-milestones" class="milestones-list">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+                
+                <div class="badges-container">
+                    <h3>الشارات المكتسبة</h3>
+                    <div id="badges-list" class="badges-grid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="/app.js"></script>
+    <script>
+        // Check if logged in
+        const employeeId = sessionStorage.getItem('employeeId');
+        if (!employeeId) {
+            window.location.href = '/';
+        }
+        
+        // Load dashboard data
+        loadDashboardData(employeeId);
+    </script>
+</body>
+</html>

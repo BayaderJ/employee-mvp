@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - نظام تطوير الأداء</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>نظام تطوير الأداء الشخصي</h1>
+                <p>مدعوم بالذكاء الاصطناعي ونظام العمل السعودي</p>
+            </div>
+            
+            <div class="login-form">
+                <label for="employee-select" class="form-label">اختر الموظف</label>
+                <select id="employee-select" class="form-select">
+                    <option value="">جاري التحميل...</option>
+                </select>
+                
+                <button id="login-btn" class="btn-primary" onclick="handleLogin()" disabled>
+                    الدخول إلى لوحة التحكم
+                </button>
+            </div>
+            
+            <div class="login-footer">
+                <p>للاستخدام الداخلي فقط | شركة المثال السعودية</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = 'http://localhost:8000/api';
+        
+        // Load employees on page load
+        document.addEventListener('DOMContentLoaded', loadEmployees);
+        
+        async function loadEmployees() {
+            try {
+                const response = await fetch(`${API_URL}/employees`);
+                const data = await response.json();
+                
+                const select = document.getElementById('employee-select');
+                select.innerHTML = '<option value="">-- اختر اسمك --</option>';
+                
+                data.employees.forEach(emp => {
+                    const option = document.createElement('option');
+                    option.value = emp.employeeId;
+                    option.textContent = `${emp.name} - ${emp.position}`;
+                    select.appendChild(option);
+                });
+                
+                select.disabled = false;
+                document.getElementById('login-btn').disabled = false;
+            } catch (error) {
+                console.error('Error loading employees:', error);
+                document.getElementById('employee-select').innerHTML = 
+                    '<option value="">خطأ في التحميل</option>';
+            }
+        }
+        
+        function handleLogin() {
+            const employeeId = document.getElementById('employee-select').value;
+            
+            if (!employeeId) {
+                alert('يرجى اختيار الموظف');
+                return;
+            }
+            
+            // Store employee ID in sessionStorage
+            sessionStorage.setItem('employeeId', employeeId);
+            
+            // Navigate to dashboard
+            window.location.href = '/dashboard';
+        }
+        
+        // Allow Enter key to login
+        document.getElementById('employee-select').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleLogin();
+            }
+        });
+    </script>
+</body>
+</html>

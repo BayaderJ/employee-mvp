@@ -1,0 +1,460 @@
+{
+    "employees": [
+      {
+        "employeeId": "EMP-001",
+        "sapPersonnelNumber": "00010001",
+        "profile": {
+          "firstName": "أحمد فيصل",
+          "email": "emp001@company.sa",
+          "hireDate": "2020-03-15",
+          "department": "هندسة البرمجيات",
+          "position": "مطور أول",
+          "manager": "مدير القسم التقني"
+        },
+        
+        "performanceGoals": {
+          "quarter": "Q1 2026",
+          "overallProgress": 75,
+          "goals": [
+            {
+              "id": "GOAL-001",
+              "title": "تطوير ميزة المدفوعات الإلكترونية",
+              "category": "Technical Delivery",
+              "weight": 40,
+              "progress": 85,
+              "status": "On Track",
+              "dueDate": "2026-03-31",
+              "daysRemaining": 72,
+              "keyResults": [
+                {"description": "تصميم API", "completed": true},
+                {"description": "تطوير Backend", "completed": true},
+                {"description": "اختبار الأمان", "completed": false}
+              ]
+            },
+            {
+              "id": "GOAL-002",
+              "title": "تحسين أداء قاعدة البيانات",
+              "category": "Performance Optimization",
+              "weight": 30,
+              "progress": 60,
+              "status": "At Risk",
+              "dueDate": "2026-02-28",
+              "daysRemaining": 41,
+              "keyResults": [
+                {"description": "تحليل الاستعلامات البطيئة", "completed": true},
+                {"description": "إضافة Indexes", "completed": false},
+                {"description": "اختبار الأداء", "completed": false}
+              ]
+            },
+            {
+              "id": "GOAL-003",
+              "title": "تدريب أعضاء الفريق الجدد",
+              "category": "People Development",
+              "weight": 30,
+              "progress": 80,
+              "status": "On Track",
+              "dueDate": "2026-03-15",
+              "daysRemaining": 56,
+              "keyResults": [
+                {"description": "إعداد خطة التدريب", "completed": true},
+                {"description": "جلسات أسبوعية", "completed": true},
+                {"description": "تقييم التقدم", "completed": false}
+              ]
+            }
+          ]
+        },
+        
+        "tasks": {
+          "totalAssigned": 23,
+          "completed": 18,
+          "inProgress": 3,
+          "overdue": 2,
+          "completionRate": 78,
+          "activeTasks": [
+            {
+              "id": "TASK-101",
+              "title": "مراجعة كود API الجديد",
+              "priority": "High",
+              "dueDate": "2026-01-20",
+              "status": "In Progress",
+              "hoursEstimated": 4,
+              "hoursSpent": 2
+            },
+            {
+              "id": "TASK-102",
+              "title": "إصلاح bug في نظام التقارير",
+              "priority": "Critical",
+              "dueDate": "2026-01-19",
+              "status": "Overdue",
+              "hoursEstimated": 3,
+              "hoursSpent": 1
+            },
+            {
+              "id": "TASK-103",
+              "title": "تحديث وثائق المشروع",
+              "priority": "Medium",
+              "dueDate": "2026-01-25",
+              "status": "Not Started",
+              "hoursEstimated": 6,
+              "hoursSpent": 0
+            }
+          ]
+        },
+        
+        "leaveBalance": {
+          "annualLeave": {
+            "entitled": 30,
+            "taken": 12,
+            "scheduled": 5,
+            "available": 13
+          },
+          "sickLeave": {
+            "entitled": 120,
+            "used": 3,
+            "remaining": 117
+          },
+          "upcomingLeave": [
+            {
+              "type": "Annual Leave",
+              "startDate": "2026-02-15",
+              "endDate": "2026-02-19",
+              "days": 5,
+              "status": "Approved"
+            }
+          ]
+        },
+        
+        "training": {
+          "mandatory": {
+            "total": 6,
+            "completed": 5,
+            "pending": 1,
+            "complianceRate": 83
+          },
+          "optional": {
+            "enrolled": 4,
+            "completed": 3
+          },
+          "activeCourses": [
+            {
+              "id": "TRAIN-201",
+              "title": "أمن المعلومات المتقدم",
+              "type": "Mandatory",
+              "progress": 0,
+              "deadline": "2026-01-31",
+              "daysRemaining": 13,
+              "hours": 8
+            },
+            {
+              "id": "TRAIN-202",
+              "title": "AWS Solutions Architect",
+              "type": "Optional",
+              "progress": 65,
+              "deadline": "2026-03-30",
+              "daysRemaining": 71,
+              "hours": 40
+            }
+          ],
+          "certifications": [
+            {"name": "AWS Certified Developer", "obtained": "2024-05-15", "expires": "2027-05-15"},
+            {"name": "SAP HR Fundamentals", "obtained": "2023-11-20", "expires": null}
+          ]
+        },
+        
+        "attendance": {
+          "thisMonth": {
+            "workingDays": 18,
+            "presentDays": 16,
+            "lateDays": 2,
+            "absentDays": 0,
+            "punctualityScore": 89
+          },
+          "thisYear": {
+            "workingDays": 18,
+            "lateDays": 2,
+            "absentDays": 0,
+            "averageLateMinutes": 15
+          },
+          "recentIncidents": [
+            {
+              "date": "2026-01-15",
+              "type": "Late Arrival",
+              "minutes": 20,
+              "reason": "Traffic"
+            },
+            {
+              "date": "2026-01-10",
+              "type": "Late Arrival",
+              "minutes": 10,
+              "reason": "Personal"
+            }
+          ]
+        },
+        
+        "performance": {
+          "currentRating": 4.2,
+          "ratingScale": 5,
+          "lastReviewDate": "2025-12-15",
+          "nextReviewDate": "2026-06-15",
+          "trend": "Improving",
+          "strengths": [
+            "التزام بالمواعيد النهائية",
+            "مهارات تقنية قوية",
+            "قدرة على حل المشكلات"
+          ],
+          "areasForImprovement": [
+            "التواصل مع الفريق",
+            "إدارة الوقت للمهام المتعددة"
+          ]
+        },
+        
+        "gamification": {
+          "totalPoints": 2450,
+          "currentLevel": "متقدم",
+          "streaks": {
+            "onTimeDays": 12,
+            "taskCompletionDays": 8,
+            "trainingHours": 15
+          },
+          "milestones": {
+            "achieved": [
+              {"title": "إنجاز 10 مهام", "date": "2026-01-05"},
+              {"title": "إكمال 5 دورات", "date": "2025-12-20"}
+            ],
+            "next": [
+              {"title": "إنجاز 25 مهام", "progress": 72, "target": 25},
+              {"title": "10 أيام دون تأخير", "progress": 83, "target": 10}
+            ]
+          },
+          "badges": [
+            "مطور متميز",
+            "ملتزم بالوقت",
+            "متعلم نشط"
+          ]
+        },
+        
+        "actionableInsights": [
+          {
+            "category": "Urgent",
+            "message": "لديك مهمة متأخرة (TASK-102) - يجب إنهاؤها اليوم",
+            "action": "إكمال المهمة",
+            "impact": "تحسين معدل الإنجاز"
+          },
+          {
+            "category": "Training",
+            "message": "دورة أمن المعلومات المتقدم إلزامية وتنتهي خلال 13 يوم",
+            "action": "بدء الدورة",
+            "impact": "الامتثال 100%"
+          },
+          {
+            "category": "Performance",
+            "message": "هدف تحسين الأداء معرض للخطر - التقدم 60% فقط",
+            "action": "مراجعة الخطة مع المدير",
+            "impact": "زيادة فرص الترقية"
+          },
+          {
+            "category": "Attendance",
+            "message": "تأخرت يومين هذا الشهر - الحفاظ على الالتزام يحسن التقييم",
+            "action": "التخطيط المسبق للوصول",
+            "impact": "تحسين نقاط الحضور"
+          }
+        ]
+      },
+      
+      {
+        "employeeId": "EMP-002",
+        "sapPersonnelNumber": "00010002",
+        "profile": {
+          "firstName": "بسام أحمد",
+          "email": "emp002@company.sa",
+          "hireDate": "2018-06-01",
+          "department": "الموارد البشرية",
+          "position": "مدير موارد بشرية",
+          "manager": "مدير الموارد البشرية الأول"
+        },
+        
+        "performanceGoals": {
+          "quarter": "Q1 2026",
+          "overallProgress": 92,
+          "goals": [
+            {
+              "id": "GOAL-201",
+              "title": "تطوير برنامج التأهيل للموظفين الجدد",
+              "category": "People Development",
+              "weight": 50,
+              "progress": 95,
+              "status": "On Track",
+              "dueDate": "2026-02-28",
+              "daysRemaining": 41,
+              "keyResults": [
+                {"description": "تصميم البرنامج", "completed": true},
+                {"description": "تدريب المدراء", "completed": true},
+                {"description": "تنفيذ تجريبي", "completed": true}
+              ]
+            },
+            {
+              "id": "GOAL-202",
+              "title": "تحسين رضا الموظفين إلى 85%",
+              "category": "Employee Engagement",
+              "weight": 50,
+              "progress": 88,
+              "status": "Exceeding",
+              "dueDate": "2026-03-31",
+              "daysRemaining": 72,
+              "keyResults": [
+                {"description": "استطلاع الرأي", "completed": true},
+                {"description": "خطط التحسين", "completed": true},
+                {"description": "تنفيذ المبادرات", "completed": false}
+              ]
+            }
+          ]
+        },
+        
+        "tasks": {
+          "totalAssigned": 35,
+          "completed": 33,
+          "inProgress": 2,
+          "overdue": 0,
+          "completionRate": 94,
+          "activeTasks": [
+            {
+              "id": "TASK-201",
+              "title": "إعداد تقرير الربع الأول",
+              "priority": "High",
+              "dueDate": "2026-01-22",
+              "status": "In Progress",
+              "hoursEstimated": 8,
+              "hoursSpent": 5
+            },
+            {
+              "id": "TASK-202",
+              "title": "مقابلات التوظيف للمهندسين",
+              "priority": "Medium",
+              "dueDate": "2026-01-28",
+              "status": "In Progress",
+              "hoursEstimated": 12,
+              "hoursSpent": 4
+            }
+          ]
+        },
+        
+        "leaveBalance": {
+          "annualLeave": {
+            "entitled": 30,
+            "taken": 8,
+            "scheduled": 0,
+            "available": 22
+          },
+          "sickLeave": {
+            "entitled": 120,
+            "used": 0,
+            "remaining": 120
+          },
+          "upcomingLeave": []
+        },
+        
+        "training": {
+          "mandatory": {
+            "total": 4,
+            "completed": 4,
+            "pending": 0,
+            "complianceRate": 100
+          },
+          "optional": {
+            "enrolled": 6,
+            "completed": 5
+          },
+          "activeCourses": [
+            {
+              "id": "TRAIN-301",
+              "title": "Strategic HR Leadership",
+              "type": "Optional",
+              "progress": 45,
+              "deadline": "2026-04-30",
+              "daysRemaining": 102,
+              "hours": 20
+            }
+          ],
+          "certifications": [
+            {"name": "SHRM-CP", "obtained": "2022-03-10", "expires": "2025-03-10"},
+            {"name": "Saudi Labor Law Specialist", "obtained": "2023-09-15", "expires": null}
+          ]
+        },
+        
+        "attendance": {
+          "thisMonth": {
+            "workingDays": 18,
+            "presentDays": 18,
+            "lateDays": 0,
+            "absentDays": 0,
+            "punctualityScore": 100
+          },
+          "thisYear": {
+            "workingDays": 18,
+            "lateDays": 0,
+            "absentDays": 0,
+            "averageLateMinutes": 0
+          },
+          "recentIncidents": []
+        },
+        
+        "performance": {
+          "currentRating": 4.8,
+          "ratingScale": 5,
+          "lastReviewDate": "2025-12-10",
+          "nextReviewDate": "2026-06-10",
+          "trend": "Consistently High",
+          "strengths": [
+            "قيادة الفريق الاستثنائية",
+            "التخطيط الاستراتيجي",
+            "بناء العلاقات"
+          ],
+          "areasForImprovement": [
+            "التفويض للمهام التفصيلية"
+          ]
+        },
+        
+        "gamification": {
+          "totalPoints": 4200,
+          "currentLevel": "خبير",
+          "streaks": {
+            "onTimeDays": 45,
+            "taskCompletionDays": 30,
+            "trainingHours": 25
+          },
+          "milestones": {
+            "achieved": [
+              {"title": "إنجاز 25 مهام", "date": "2025-12-15"},
+              {"title": "إكمال 10 دورات", "date": "2025-11-30"},
+              {"title": "30 يوم دون تأخير", "date": "2026-01-01"}
+            ],
+            "next": [
+              {"title": "إنجاز 50 مهام", "progress": 66, "target": 50},
+              {"title": "60 يوم دون تأخير", "progress": 75, "target": 60}
+            ]
+          },
+          "badges": [
+            "قائد متميز",
+            "ملتزم تام",
+            "مطور الفريق",
+            "بطل الامتثال"
+          ]
+        },
+        
+        "actionableInsights": [
+          {
+            "category": "Celebration",
+            "message": "أداء ممتاز! حافظ على الزخم الحالي",
+            "action": "استمر في التميز",
+            "impact": "ترقية محتملة"
+          },
+          {
+            "category": "Training",
+            "message": "شهادة SHRM-CP تنتهي في مارس 2025 - خطط للتجديد",
+            "action": "التسجيل في امتحان التجديد",
+            "impact": "الحفاظ على الشهادة"
+          }
+        ]
+      }
+    ]
+  }

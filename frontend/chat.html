@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المساعد الذكي</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="header-left">
+                <h1>المساعد الذكي</h1>
+                <p>استفسر عن نظام العمل السعودي وتطوير أدائك</p>
+            </div>
+            <div class="header-right">
+                <button class="btn-secondary" onclick="window.location.href='/dashboard'">
+                    العودة للوحة التحكم
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="chat-container">
+        <div class="chat-sidebar">
+            <h3>اقتراحات الأسئلة</h3>
+            <div class="suggestions-list">
+                <button class="suggestion-btn" onclick="askQuestion('ما هي حقوقي في الإجازة السنوية؟')">
+                    ما هي حقوقي في الإجازة السنوية؟
+                </button>
+                <button class="suggestion-btn" onclick="askQuestion('كيف أحسن إنتاجيتي في العمل؟')">
+                    كيف أحسن إنتاجيتي في العمل؟
+                </button>
+                <button class="suggestion-btn" onclick="askQuestion('ما هي فترة التجربة في نظام العمل السعودي؟')">
+                    ما هي فترة التجربة؟
+                </button>
+                <button class="suggestion-btn" onclick="askQuestion('كيف يتم احتساب مكافأة نهاية الخدمة؟')">
+                    كيف تحسب مكافأة نهاية الخدمة؟
+                </button>
+                <button class="suggestion-btn" onclick="askQuestion('ما هي الخطوات لتحسين فرصي في الترقية؟')">
+                    كيف أزيد فرص الترقية؟
+                </button>
+                <button class="suggestion-btn" onclick="askQuestion('كيف أدير وقتي بشكل أفضل؟')">
+                    كيف أدير وقتي بشكل أفضل؟
+                </button>
+            </div>
+            
+            <div class="chat-info">
+                <h4>ما يمكنني مساعدتك فيه:</h4>
+                <ul>
+                    <li>شرح نظام العمل السعودي</li>
+                    <li>نصائح لتحسين الأداء</li>
+                    <li>إدارة المهام والأولويات</li>
+                    <li>التخطيط للتطوير المهني</li>
+                    <li>التوازن بين العمل والحياة</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chat-main">
+            <div class="chat-messages" id="chat-messages">
+                <div class="bot-message welcome-message">
+                    <div class="message-avatar">مساعد</div>
+                    <div class="message-content">
+                        <p><strong>مرحباً بك في المساعد الذكي</strong></p>
+                        <p>أنا هنا لمساعدتك في فهم حقوقك وتطوير أدائك الوظيفي. يمكنك سؤالي عن:</p>
+                        <ul>
+                            <li>نظام العمل السعودي وحقوقك القانونية</li>
+                            <li>نصائح لتحسين الأداء وزيادة الإنتاجية</li>
+                            <li>استراتيجيات إدارة الوقت والمهام</li>
+                            <li>خطوات التطوير المهني والترقية</li>
+                        </ul>
+                        <p>اختر سؤالاً من القائمة الجانبية أو اكتب سؤالك مباشرة!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <textarea 
+                    id="chat-input" 
+                    class="chat-input" 
+                    placeholder="اكتب سؤالك هنا..."
+                    rows="1"
+                    onkeydown="handleKeyPress(event)"
+                ></textarea>
+                <button id="send-btn" class="btn-send" onclick="sendMessage()">
+                    إرسال
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+    <script>
+        // Check if logged in
+        const employeeId = sessionStorage.getItem('employeeId');
+        if (!employeeId) {
+            window.location.href = '/';
+        }
+        
+        // Auto-resize textarea
+        const textarea = document.getElementById('chat-input');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+        
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+        
+        function askQuestion(question) {
+            document.getElementById('chat-input').value = question;
+            sendMessage();
+        }
+    </script>
+</body>
+</html>
